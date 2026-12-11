@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>BelajarPas — Kuis Gaya Belajar</title>
+  <!-- Tailwind via CDN (v3) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom config: warna & font -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            warm: '#FAF9F6',
+            borderSubtle: '#E5E7EB',
+            ink: '#18181B',
+            cobalt: '#1D4ED8',
+            amberWarm: '#F59E0B',
+          },
+          maxWidth: {
+            '8xl': '88rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* animasi halus untuk transisi antar layar */
+    .fade-slide-enter {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .hidden-screen { display: none !important; }
+    /* progress bar halus */
+    .progress-bar {
+      transition: width 0.3s ease;
+    }
+    /* tombol minimal */
+    .btn-primary {
+      background-color: #1D4ED8;
+      color: white;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background-color: #1e3fad; }
+    .btn-primary:active { transform: scale(0.98); }
+    .option-card {
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.15s;
+    }
+    .option-card:hover {
+      border-color: #1D4ED8;
+      background-color: #f8faff;
+    }
+    /* batas lebar form */
+    .max-w-prose-custom { max-width: 42rem; }
+  </style>
+</head>
+<body class="font-sans bg-warm text-ink antialiased">
+
+  <!-- LANDING PAGE (mode awal) -->
+  <div id="landingPage">
+    <!-- Navbar -->
+    <nav class="w-full border-b border-borderSubtle px-4 py-4 sm:px-6 md:px-8 bg-warm/90 backdrop-blur-sm sticky top-0 z-10">
+      <div class="max-w-8xl mx-auto flex items-center justify-between">
+        <span class="text-xl font-extrabold tracking-tight text-ink">BelajarPas.</span>
+        <button id="navStartBtn" class="text-sm font-semibold text-cobalt border border-cobalt/30 px-3 py-1.5 rounded-full hover:bg-cobalt/5 transition">Mulai Kuis</button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="px-4 sm:px-6 md:px-8 pt-12 pb-8 max-w-8xl mx-auto">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="inline-block bg-cobalt/5 border border-cobalt/20 text-cobalt text-xs font-semibold px-3 py-1.5 rounded-full tracking-wide mb-6">
+          Kuis 2 Menit • Gratis untuk Pelajar & Mahasiswa
+        </div>
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.2] tracking-tight text-ink mb-5">
+          Belajar Berjam-jam Tapi Materi Cepat Lupa? <span class="text-cobalt">Bisa Jadi Cara Belajarmu Belum Pas.</span>
+        </h1>
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl">
+          Cari tahu apakah kamu dominan tipe Visual, Auditori, atau Kinestetik lewat 8 skenario belajar sehari-hari—lengkap dengan strategi belajar yang cocok buatmu.
+        </p>
+        <!-- CTA utama -->
+        <button id="heroStartBtn" class="btn-primary w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl font-semibold text-base shadow-sm hover:shadow-md transition flex items-center justify-center gap-2">
+          Cek Gaya Belajarku Sekarang
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bagian Masalah (3 kartu) -->
+    <section class="px-4 sm:px-6 md:px-8 py-12 max-w-8xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- card 1 -->
+        <div class="bg-white border border-borderSubtle rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-full bg-amberWarm/10 flex items-center justify-center mb-4">
+            <span class="text-amberWarm text-lg font-bold">?</span>
+          </div>
+          <p class="font-semibold text-ink text-base leading-relaxed">Sudah merangkum panjang lebar, tapi tetap blank pas ujian.</p>
+        </div>
+        <!-- card 2 -->
+        <div class="bg-white border border-borderSubtle rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-full bg-cobalt/10 flex items-center justify-center mb-4">
+            <span class="text-cobalt text-lg font-bold">!</span>
+          </div>
+          <p class="font-semibold text-ink text-base leading-relaxed">Gampang ngantuk atau terdistraksi saat dengerin penjelasan panjang.</p>
+        </div>
+        <!-- card 3 -->
+        <div class="bg-white border border-borderSubtle rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+          <div class="w-8 h-8 rounded-full bg-amberWarm/10 flex items-center justify-center mb-4">
+            <span class="text-amberWarm text-lg font-bold">↻</span>
+          </div>
+          <p class="font-semibold text-ink text-base leading-relaxed">Ikut-ikutan cara belajar teman, tapi hasilnya nggak maksimal di kamu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Cara Kerja -->
+    <section class="px-4 sm:px-6 md:px-8 py-8 pb-16 max-w-8xl mx-auto">
+      <h2 class="text-2xl font-bold tracking-tight mb-8 text-ink">Gimana cara kerjanya?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <span class="text-3xl font-extrabold text-cobalt/30">01.</span>
+          <h3 class="font-bold text-lg mt-2 mb-1">Jawab 8 Pertanyaan</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Situasi belajar harian, tanpa jawaban benar/salah. Jawab jujur aja.</p>
+        </div>
+        <div>
+          <span class="text-3xl font-extrabold text-cobalt/30">02.</span>
+          <h3 class="font-bold text-lg mt-2 mb-1">Isi Nama & Email</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Untuk membuka hasil personalisasi gaya belajarmu.</p>
+        </div>
+        <div>
+          <span class="text-3xl font-extrabold text-cobalt/30">03.</span>
+          <h3 class="font-bold text-lg mt-2 mb-1">Dapatkan Strategi Belajar</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Rekomendasi teknik belajar siap pakai sesuai gayamu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer ringkas dengan CTA -->
+    <footer class="border-t border-borderSubtle px-4 sm:px-6 md:px-8 py-8 max-w-8xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-sm text-gray-500">© 2025 BelajarPas — Temukan caramu belajar.</p>
+        <button id="footerStartBtn" class="text-sm font-semibold text-cobalt border border-cobalt/30 px-4 py-2 rounded-full hover:bg-cobalt/5 transition">Mulai Kuis Sekarang →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- KUIS APP (mode kuis) -->
+  <div id="quizApp" class="hidden-screen min-h-screen flex flex-col">
+    <!-- Header kuis -->
+    <nav class="w-full border-b border-borderSubtle px-4 py-4 sm:px-6 md:px-8 bg-warm/90 backdrop-blur-sm sticky top-0 z-10">
+      <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <span class="text-xl font-extrabold tracking-tight text-ink">BelajarPas.</span>
+        <button id="backToLandingBtn" class="text-sm font-medium text-gray-500 hover:text-ink transition">← Beranda</button>
+      </div>
+    </nav>
+
+    <!-- Konten kuis -->
+    <main class="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 py-8 fade-slide-enter" id="quizContent">
+      <!-- progress bar & question akan dirender di sini -->
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      // ---------- DATA PERTANYAAN ----------
+      const questions = [
+        {
+          id: 1,
+          text: "Pas mau hafal materi buat ujian, biasanya kamu...",
+          options: [
+            { text: "Bikin catatan warna-warni, mind map, atau coret-coret pola.", type: "V" },
+            { text: "Baca ulang sambil ngobrol sendiri atau dengerin rekaman suara.", type: "A" },
+            { text: "Sambil jalan-jalan, pakai gestur tangan, atau praktik langsung.", type: "K" }
+          ]
+        },
+        {
+          id: 2,
+          text: "Di kelas/kuliah, cara kamu nyatet biar nggak bosen gimana?",
+          options: [
+            { text: "Gambar diagram, tabel, atau highlight warna beda-beda.", type: "V" },
+            { text: "Fokus dengerin dosen/guru, kadang cuma nyatet poin penting.", type: "A" },
+            { text: "Sambil main pulpen, atau sesekali berdiri/gerak biar fokus.", type: "K" }
+          ]
+        },
+        {
+          id: 3,
+          text: "Pas nyoba paham tutorial baru (misal coding atau rumus), kamu lebih suka...",
+          options: [
+            { text: "Lihat gambar, video, atau infografis step-by-step.", type: "V" },
+            { text: "Dengerin penjelasan audio atau diskusi sama teman.", type: "A" },
+            { text: "Langsung coba praktik sendiri, utak-atik sampai bisa.", type: "K" }
+          ]
+        },
+        {
+          id: 4,
+          text: "Kalau belajar kelompok, peran kamu biasanya...",
+          options: [
+            { text: "Yang bikin catatan visual atau ngejelasin pakai coretan.", type: "V" },
+            { text: "Yang ngobrol, diskusi, atau ngejelasin ulang secara lisan.", type: "A" },
+            { text: "Yang sibuk ngerjain contoh soal atau bantu praktik.", type: "K" }
+          ]
+        },
+        {
+          id: 5,
+          text: "Cara kamu mengingat rumus atau konsep abstrak biasanya...",
+          options: [
+            { text: "Ngebayangin bentuk, warna, atau posisi rumus di catatan.", type: "V" },
+            { text: "Ngulang-ngulang baca atau dengerin bunyi rumusnya.", type: "A" },
+            { text: "Nulis ulang di udara atau pakai gerakan tangan.", type: "K" }
+          ]
+        },
+        {
+          id: 6,
+          text: "Saat dosen/guru jelasin panjang lebar, kamu paling gampang fokus kalau...",
+          options: [
+            { text: "Ada slide, gambar, atau visual yang bisa dilihat.", type: "V" },
+            { text: "Suaranya jelas, intonasinya enak, atau sambil dengerin musik.", type: "A" },
+            { text: "Sambil nggambar kecil, mainan, atau sesekali stretching.", type: "K" }
+          ]
+        },
+        {
+          id: 7,
+          text: "Kalau harus presentasi atau ngejelasin materi, kamu lebih nyaman...",
+          options: [
+            { text: "Pakai banyak visual: slide, diagram, atau video pendek.", type: "V" },
+            { text: "Ngandelin suara dan gaya bicara, kayak bercerita.", type: "A" },
+            { text: "Pakai peragaan, gestur, atau melibatkan audiens bergerak.", type: "K" }
+          ]
+        },
+        {
+          id: 8,
+          text: "Waktu belajar di rumah, kamu paling produktif kalau...",
+          options: [
+            { text: "Ruangan rapi, pencahayaan oke, dan semua catatan terlihat jelas.", type: "V" },
+            { text: "Sambil dengerin musik instrumental atau suara latar.", type: "A" },
+            { text: "Sambil gerak, rebahan, atau belajar di tempat yang bisa bergerak.", type: "K" }
+          ]
+        }
+      ];
+
+      // ---------- STATE ----------
+      let currentIndex = 0;            // 0-7
+      let answers = new Array(8).fill(null); // menyimpan skor per pertanyaan (V/A/K)
+      let userData = { name: "", email: "" };
+      let quizFinished = false;
+      let hasilData = null; // { dominantType, scores }
+
+      // elemen landing & app
+      const landingPage = document.getElementById('landingPage');
+      const quizApp = document.getElementById('quizApp');
+      const quizContent = document.getElementById('quizContent');
+      const navStartBtn = document.getElementById('navStartBtn');
+      const heroStartBtn = document.getElementById('heroStartBtn');
+      const footerStartBtn = document.getElementById('footerStartBtn');
+      const backToLandingBtn = document.getElementById('backToLandingBtn');
+
+      // helper navigasi
+      function showLanding() {
+        landingPage.classList.remove('hidden-screen');
+        quizApp.classList.add('hidden-screen');
+      }
+      function showQuiz() {
+        landingPage.classList.add('hidden-screen');
+        quizApp.classList.remove('hidden-screen');
+        // reset jika perlu (kita reset state saat memulai kuis dari landing)
+        resetQuizState();
+        renderQuizScreen();
+      }
+
+      // reset semua state kuis
+      function resetQuizState() {
+        currentIndex = 0;
+        answers = new Array(8).fill(null);
+        userData = { name: "", email: "" };
+        quizFinished = false;
+        hasilData = null;
+      }
+
+      // Event listener untuk semua tombol "Mulai Kuis"
+      [navStartBtn, heroStartBtn, footerStartBtn].forEach(btn => {
+        btn.addEventListener('click', () => {
+          showQuiz();
+        });
+      });
+      backToLandingBtn.addEventListener('click', () => {
+        showLanding();
+      });
+
+      // ---------- RENDER UTAMA KUIS ----------
+      function renderQuizScreen() {
+        if (quizFinished) {
+          renderResultScreen();
+          return;
+        }
+
+        // Cek apakah sudah selesai semua soal -> tampilkan gate data jika belum.
+        if (currentIndex >= questions.length) {
+          renderDataGateScreen();
+          return;
+        }
+
+        const q = questions[currentIndex];
+        const total = questions.length;
+        const progressPercent = ((currentIndex) / total) * 100;
+        const selectedOption = answers[currentIndex]; // 'V','A','K' atau null
+
+        // Bangun HTML
+        let html = `
+          <div class="w-full">
+            <!-- progress bar -->
+            <div class="mb-6">
+              <div class="flex justify-between text-sm font-medium text-gray-500 mb-1.5">
+                <span>Pertanyaan ${currentIndex + 1} dari ${total}</span>
+                <span>${Math.round(progressPercent)}%</span>
+              </div>
+              <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="progress-bar h-full bg-cobalt rounded-full" style="width: ${progressPercent}%;"></div>
+              </div>
+            </div>
+
+            <!-- tombol kembali -->
+            <button id="prevQuestionBtn" class="mb-4 text-sm font-medium flex items-center gap-1 text-gray-500 hover:text-ink transition ${currentIndex === 0 ? 'opacity-40 pointer-events-none' : ''}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Kembali
+            </button>
+
+            <!-- teks soal -->
+            <h2 class="text-2xl sm:text-3xl font-bold leading-tight text-ink mb-8">${q.text}</h2>
+
+            <!-- pilihan jawaban -->
+            <div class="space-y-3">
+        `;
+
+        q.options.forEach((opt, idx) => {
+          const optType = opt.type;
+          const isSelected = (selectedOption === optType);
+          const selectedClass = isSelected ? 'border-cobalt bg-cobalt/5 ring-1 ring-cobalt' : 'border-borderSubtle hover:bg-gray-50';
+          html += `
+            <button class="option-card w-full text-left p-4 sm:p-5 rounded-xl border ${selectedClass} bg-white font-medium text-base sm:text-lg transition flex items-start gap-3" data-opt-type="${optType}">
+              <span class="w-5 h-5 mt-0.5 flex-shrink-0 rounded-full border-2 ${isSelected ? 'border-cobalt bg-cobalt' : 'border-gray-300'} flex items-center justify-center">
+                ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+              </span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+
+        quizContent.innerHTML = html;
+
+        // event listener untuk pilihan jawaban
+        document.querySelectorAll('.option-card').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const type = btn.dataset.optType;
+            // simpan jawaban
+            answers[currentIndex] = type;
+
+            // jika ini pertanyaan terakhir (index 7), maka setelah memilih langsung lanjut ke gate data.
+            // Tapi kita ingin efek transisi: render ulang dulu (memperlihatkan pilihan), lalu delay kecil pindah.
+            // Kita akan render ulang dulu untuk memberi highlight, lalu lanjut.
+            renderQuizScreen(); // re-render untuk highlight
+
+            // delay pindah ke pertanyaan berikutnya atau gate
+            setTimeout(() => {
+              if (currentIndex === questions.length - 1) {
+                // pertanyaan terakhir selesai, cek apakah semua sudah dijawab?
+                // langsung set currentIndex ke length agar render berikutnya menampilkan gate data
+                // tapi kita harus memastikan semua jawaban terisi.
+                if (answers.every(a => a !== null)) {
+                  quizFinished = false; // belum finished, tapi currentIndex = length akan trigger gate
+                  currentIndex = questions.length; 
+                  renderQuizScreen(); // akan menampilkan gate data
+                } else {
+                  // fallback: jika ada yang kosong (seharusnya tidak), cari index kosong pertama
+                  const emptyIdx = answers.findIndex(a => a === null);
+                  if (emptyIdx !== -1) {
+                    currentIndex = emptyIdx;
+                    renderQuizScreen();
+                  } else {
+                    currentIndex = questions.length;
+                    renderQuizScreen();
+                  }
+                }
+              } else {
+                // lanjut ke pertanyaan berikutnya
+                currentIndex++;
+                renderQuizScreen();
+              }
+            }, 200);
+          });
+        });
+
+        // tombol kembali
+        const prevBtn = document.getElementById('prevQuestionBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+              currentIndex--;
+              renderQuizScreen();
+            }
+          });
+        }
+      }
+
+      // ---------- GATE DATA (Nama & Email) ----------
+      function renderDataGateScreen() {
+        // Tampilan form gate
+        quizContent.innerHTML = `
+          <div class="w-full fade-slide-enter">
+            <div class="mb-8">
+              <div class="flex justify-between text-sm font-medium text-gray-500 mb-1.5">
+                <span>Langkah terakhir</span>
+                <span>8/8</span>
+              </div>
+              <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="progress-bar h-full bg-cobalt rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <h2 class="text-3xl font-extrabold tracking-tight mb-3">Analisis Gaya Belajarmu Sudah Siap!</h2>
+            <p class="text-gray-600 mb-8">Isi nama dan email aktif kamu untuk membuka hasil personalisasi dan strategi belajar.</p>
+
+            <form id="leadForm" class="space-y-5 max-w-md">
+              <div>
+                <label for="fullName" class="block text-sm font-semibold mb-1.5 text-ink">Nama Lengkap <span class="text-red-500">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="cth: Rina Maharani" class="w-full border border-borderSubtle rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition bg-white" required>
+                <p id="nameError" class="text-xs text-red-500 mt-1 hidden">Nama wajib diisi.</p>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-semibold mb-1.5 text-ink">Email Aktif <span class="text-red-500">*</span></label>
+                <input type="email" id="email" name="email" placeholder="cth: rina@email.com" class="w-full border border-borderSubtle rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition bg-white" required>
+                <p id="emailError" class="text-xs text-red-500 mt-1 hidden">Masukkan email yang valid (contoh: nama@domain.com).</p>
+              </div>
+              <button type="submit" class="btn-primary w-full min-h-[48px] rounded-xl font-semibold text-base py-3 px-6 shadow-sm hover:shadow-md transition flex items-center justify-center gap-2">
+                Lihat Hasil Gaya Belajarku
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+        `;
+
+        const form = document.getElementById('leadForm');
+        const nameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+
+        // prefill jika userData sudah ada (misal kembali dari hasil)
+        if (userData.name) nameInput.value = userData.name;
+        if (userData.email) emailInput.value = userData.email;
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let valid = true;
+
+          // validasi nama
+          const nameVal = nameInput.value.trim();
+          if (!nameVal) {
+            nameError.classList.remove('hidden');
+            valid = false;
+          } else {
+            nameError.classList.add('hidden');
+          }
+
+          // validasi email (regex sederhana)
+          const emailVal = emailInput.value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailVal || !emailRegex.test(emailVal)) {
+            emailError.classList.remove('hidden');
+            valid = false;
+          } else {
+            emailError.classList.add('hidden');
+          }
+
+          if (!valid) return;
+
+          // simpan data
+          userData.name = nameVal;
+          userData.email = emailVal;
+
+          // hitung hasil
+          const scores = { V: 0, A: 0, K: 0 };
+          answers.forEach(ans => { if (ans && scores[ans] !== undefined) scores[ans]++; });
+
+          // tentukan dominan
+          let dominant = 'V';
+          let maxScore = scores.V;
+          if (scores.A > maxScore) { dominant = 'A'; maxScore = scores.A; }
+          if (scores.K > maxScore) { dominant = 'K'; maxScore = scores.K; }
+
+          hasilData = { dominant, scores };
+
+          // tandai kuis selesai
+          quizFinished = true;
+          renderQuizScreen(); // akan menampilkan result
+        });
+      }
+
+      // ---------- LAYAR HASIL ----------
+      function renderResultScreen() {
+        if (!hasilData) {
+          // fallback
+          quizFinished = false;
+          currentIndex = 0;
+          renderQuizScreen();
+          return;
+        }
+
+        const { dominant, scores } = hasilData;
+        const labelMap = {
+          V: 'Visual',
+          A: 'Auditori',
+          K: 'Kinestetik'
+        };
+        const label = labelMap[dominant];
+        const descriptionMap = {
+          V: 'Kamu paling gampang menyerap informasi lewat gambar, warna, diagram, dan hal-hal yang bisa dilihat. Catatan visual adalah senjata utamamu.',
+          A: 'Kamu lebih cepat paham lewat suara, diskusi, dan penjelasan lisan. Mendengarkan sambil sesekali mengulang dengan suara sendiri sangat membantu.',
+          K: 'Kamu belajar paling efektif sambil bergerak, praktik langsung, dan terlibat secara fisik. Pengalaman nyata bikin konsep nempel lebih lama.'
+        };
+        const strategyMap = {
+          V: 'Coba bikin mind map warna-warni, tonton video penjelasan, dan ubah teks jadi infografis. Hindari belajar dari catatan polos yang monoton.',
+          A: 'Rekam penjelasan dosen/guru, diskusi bareng teman, atau jelaskan ulang materi dengan suara keras. Dengerin podcast edukasi juga bisa jadi opsi.',
+          K: 'Belajar sambil jalan-jalan kecil, pakai gestur tangan, atau langsung praktikkan soal. Jangan duduk diam terlalu lama—gerak itu kuncinya.'
+        };
+        const total = scores.V + scores.A + scores.K;
+        const vPercent = total ? Math.round((scores.V / total) * 100) : 0;
+        const aPercent = total ? Math.round((scores.A / total) * 100) : 0;
+        const kPercent = total ? Math.round((scores.K / total) * 100) : 0;
+
+        quizContent.innerHTML = `
+          <div class="w-full fade-slide-enter">
+            <!-- header hasil -->
+            <div class="mb-6">
+              <span class="inline-block bg-cobalt/5 border border-cobalt/20 text-cobalt text-xs font-semibold px-3 py-1.5 rounded-full tracking-wide mb-5">Hasil Analisis</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">Gaya Belajar Dominanmu: <span class="text-cobalt">${label}</span></h2>
+              <p class="text-gray-600 text-base">Halo, ${userData.name || 'Sahabat Belajar'}! Ini ringkasan tipe belajarmu berdasarkan 8 jawaban.</p>
+            </div>
+
+            <!-- kartu skor -->
+            <div class="bg-white border border-borderSubtle rounded-2xl p-6 mb-6 shadow-sm">
+              <h3 class="font-bold text-lg mb-4">Skor Kecenderungan</h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1"><span>Visual</span><span>${scores.V} / 8 (${vPercent}%)</span></div>
+                  <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-cobalt rounded-full" style="width: ${vPercent}%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1"><span>Auditori</span><span>${scores.A} / 8 (${aPercent}%)</span></div>
+                  <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-amberWarm rounded-full" style="width: ${aPercent}%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1"><span>Kinestetik</span><span>${scores.K} / 8 (${kPercent}%)</span></div>
+                  <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-gray-700 rounded-full" style="width: ${kPercent}%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- deskripsi + strategi -->
+            <div class="bg-white border border-borderSubtle rounded-2xl p-6 mb-6 shadow-sm">
+              <h3 class="font-bold text-lg mb-2">Apa Artinya Buatmu?</h3>
+              <p class="text-gray-700 leading-relaxed mb-4">${descriptionMap[dominant]}</p>
+              <h4 class="font-semibold text-ink mb-1">Strategi belajar yang pas:</h4>
+              <p class="text-gray-700 leading-relaxed">${strategyMap[dominant]}</p>
+            </div>
+
+            <!-- tombol aksi -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="restartQuizBtn" class="flex-1 border border-borderSubtle bg-white text-ink font-semibold py-3 rounded-xl hover:bg-gray-50 transition min-h-[48px]">Ulangi Kuis</button>
+              <button id="backToHomeFromResult" class="flex-1 btn-primary font-semibold py-3 rounded-xl transition min-h-[48px]">Kembali ke Beranda</button>
+            </div>
+            <p class="text-xs text-gray-400 mt-6 text-center">Hasil ini bersifat edukatif dan bukan diagnosis psikologis.</p>
+          </div>
+        `;
+
+        // event tombol
+        document.getElementById('restartQuizBtn').addEventListener('click', () => {
+          resetQuizState();
+          renderQuizScreen(); // mulai dari pertanyaan 1
+        });
+        document.getElementById('backToHomeFromResult').addEventListener('click', () => {
+          showLanding();
+        });
+      }
+
+      // Inisialisasi: pastikan landing page tampil, quizApp tersembunyi
+      showLanding();
+
+      // Jika pengguna menekan tombol "Mulai Kuis" saat sudah di halaman hasil atau gate, reset dulu.
+      // Sudah ditangani di event listener tombol mulai (showQuiz memanggil resetQuizState).
+    })();
+  </script>
+</body>
+</html>
